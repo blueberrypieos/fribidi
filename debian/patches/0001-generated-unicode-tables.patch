@@ -1,0 +1,126 @@
+Description: Use the tables generated from the bundled Unicode data
+ The release tarball has tables and a version header generated from
+ Unicode 14 in lib/. The build generates them from the bundled Unicode
+ data in gen.tab/. The library sources include the generated files by
+ their gen.tab/ path, so the library has the Unicode data and version of
+ gen.tab/unidata.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-19
+---
+--- a/lib/fribidi-arabic.c
++++ b/lib/fribidi-arabic.c
+@@ -23,6 +23,7 @@
+  * Author(s):
+  *   Behdad Esfahbod, 2005
+  */
++/* Modified 2026-12-19: the tables generated from the bundled Unicode data are included (LGPL-2.1 section 2(b)). */
+ 
+ #include "common.h"
+ 
+@@ -48,7 +49,7 @@
+ # define FRIBIDI_ACCESS_SHAPE_TABLE_REAL(table,min,max,x,shape) \
+ 	(((x)<(min)||(x)>(max))?(x):(table)[(x)-(min)][(shape)])
+ 
+-#include "arabic-shaping.tab.i"
++#include "gen.tab/arabic-shaping.tab.i"
+ #include "arabic-misc.tab.i"
+ 
+ 
+--- a/lib/fribidi-bidi-types.c
++++ b/lib/fribidi-bidi-types.c
+@@ -24,6 +24,7 @@
+  *
+  * For licensing issues, contact <fribidi.license@gmail.com>.
+  */
++/* Modified 2026-12-19: the tables generated from the bundled Unicode data are included (LGPL-2.1 section 2(b)). */
+ 
+ #include "common.h"
+ 
+@@ -39,7 +40,7 @@
+   _FRIBIDI_NUM_TYPES
+ };
+ 
+-#include "bidi-type.tab.i"
++#include "gen.tab/bidi-type.tab.i"
+ 
+ /* Map FriBidiCharTypeLinearEnum to FriBidiCharType. */
+ static const FriBidiCharType linear_enum_to_char_type[] = {
+--- a/lib/fribidi-brackets.c
++++ b/lib/fribidi-brackets.c
+@@ -23,6 +23,7 @@
+  * For licensing issues, contact <fribidi.license@gmail.com> or write to
+  * Sharif FarsiWeb, Inc., PO Box 13445-389, Tehran, Iran.
+  */
++/* Modified 2026-12-19: the tables generated from the bundled Unicode data are included (LGPL-2.1 section 2(b)). */
+ /* 
+  * Author(s):
+  *   Behdad Esfahbod, 2001, 2002, 2004
+@@ -33,8 +34,8 @@
+ 
+ #include <fribidi-brackets.h>
+ 
+-#include "brackets.tab.i"
+-#include "brackets-type.tab.i"
++#include "gen.tab/brackets.tab.i"
++#include "gen.tab/brackets-type.tab.i"
+ #include <stdio.h>
+ 
+ #define FRIBIDI_TYPE_BRACKET_OPEN 2
+--- a/lib/fribidi.c
++++ b/lib/fribidi.c
+@@ -26,11 +26,18 @@
+  * 
+  * For licensing issues, contact <fribidi.license@gmail.com>.
+  */
++/* Modified 2026-12-19: the Unicode version generated from the bundled Unicode data is used (LGPL-2.1 section 2(b)). */
+ 
+ #include "common.h"
+ 
+ #include <fribidi.h>
+ 
++#undef FRIBIDI_UNICODE_VERSION
++#undef FRIBIDI_UNICODE_MAJOR_VERSION
++#undef FRIBIDI_UNICODE_MINOR_VERSION
++#undef FRIBIDI_UNICODE_MICRO_VERSION
++#include "gen.tab/fribidi-unicode-version.h"
++
+ #ifdef DEBUG
+ static int flag_debug = false;
+ #endif
+--- a/lib/fribidi-joining-types.c
++++ b/lib/fribidi-joining-types.c
+@@ -24,6 +24,7 @@
+  *
+  * For licensing issues, contact <fribidi.license@gmail.com>.
+  */
++/* Modified 2026-12-19: the tables generated from the bundled Unicode data are included (LGPL-2.1 section 2(b)). */
+ 
+ #include "common.h"
+ 
+@@ -39,7 +40,7 @@
+   _FRIBIDI_NUM_TYPES
+ };
+ 
+-#include "joining-type.tab.i"
++#include "gen.tab/joining-type.tab.i"
+ 
+ FRIBIDI_ENTRY FriBidiJoiningType
+ fribidi_get_joining_type (
+--- a/lib/fribidi-mirroring.c
++++ b/lib/fribidi-mirroring.c
+@@ -27,12 +27,13 @@
+  *   Behdad Esfahbod, 2001, 2002, 2004
+  *   Dov Grobgeld, 1999, 2000
+  */
++/* Modified 2026-12-19: the tables generated from the bundled Unicode data are included (LGPL-2.1 section 2(b)). */
+ 
+ #include "common.h"
+ 
+ #include <fribidi-mirroring.h>
+ 
+-#include "mirroring.tab.i"
++#include "gen.tab/mirroring.tab.i"
+ 
+ FRIBIDI_ENTRY fribidi_boolean
+ fribidi_get_mirror_char (

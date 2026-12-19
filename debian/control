@@ -1,0 +1,26 @@
+Source: fribidi
+Section: community/libs
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.4), pietoolchain-sdk (>= 0.3.6),
+ meson (>= 0.54), ninja-build:native, gcc:native
+Standards-Version: 4.7.4
+Homepage: https://github.com/fribidi/fribidi
+Vcs-Git: https://github.com/blueberrypieos/fribidi.git -b blueberry-pie-os/latest
+Vcs-Browser: https://github.com/blueberrypieos/fribidi
+Rules-Requires-Root: no
+
+Package: libfribidi
+Architecture: darwin-arm64
+Depends: libsystem (>= 1356-3)
+Description: Unicode bidirectional algorithm library
+ GNU FriBidi implements the Unicode Bidirectional Algorithm. It orders
+ mixed left-to-right and right-to-left text for display and shapes
+ Arabic text.
+
+Package: libfribidi-dev
+Section: community/libdevel
+Architecture: darwin-arm64
+Depends: libfribidi (= ${binary:Version})
+Description: Unicode bidirectional algorithm library: development files
+ Headers and pkg-config metadata for building against GNU FriBidi.

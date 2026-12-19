@@ -1,0 +1,3 @@
+debian/build/obj/gen.tab/fribidi-unicode-version.h
+debian/build/obj/lib/fribidi-config.h
+debian/build/obj/meson-private/fribidi.pc
